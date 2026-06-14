@@ -1,0 +1,34 @@
+# LaTeX 构建产物
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.nav
+*.snm
+*.vrb
+
+# 保留 main.pdf 作为示例成品；如不想入库可改为 main.pdf
+# main.pdf
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 临时 / 备份
+*.bak
+*.tmp
+*.orig

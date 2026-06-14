@@ -1,0 +1,35 @@
+%==============================================================================
+%  中南大学 自动化学院 本科生实验报告 —— 总编译主文件
+%  编译命令：xelatex main.tex (必须运行两遍以稳定交叉引用与页码)
+%
+%  【模块化设计】
+%  - 课程/个人信息设置：请在 ./contents/info.tex 中填空。
+%  - 实验报告正文内容：请在 ./contents/chapter1.tex 到 chapter5.tex 中书写。
+%  这样在撰写多篇实验报告时，只需修改 contents/ 里的文本，不用去动 main.tex 结构。
+%==============================================================================
+
+\documentclass{csu-auto-labreport-template}
+
+% 载入常用的 TikZ 画图形状与箭头库 (文档类已默认导入 tikz 宏包)
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% 载入填写的信息
+\input{contents/info.tex}
+
+\begin{document}
+
+% 1. 绘制首页表头（成绩角标、学校 Logo、主标题、自适应信息填写表格）
+\makehead
+
+% 2. 开启实验正文环境（此环境内的文字会被封闭的单线背景框包裹，并支持跨页闭合）
+\begin{labbody}
+
+  \input{contents/chapter1.tex}
+  \input{contents/chapter2.tex}
+  \input{contents/chapter3.tex}
+  \input{contents/chapter4.tex}
+  \input{contents/chapter5.tex}
+
+\end{labbody}
+
+\end{document}

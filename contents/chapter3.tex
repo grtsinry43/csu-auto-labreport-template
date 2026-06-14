@@ -1,0 +1,48 @@
+%==============================================================================
+%  第三部分：实验内容步骤
+%==============================================================================
+\labsection{三、实验内容步骤}
+
+实验主要分为以下几个步骤：
+\begin{enumerate}
+  \item 建立各连杆的 D-H 坐标系，确定四个连杆参数；
+  \item 写出相邻连杆间的齐次变换矩阵 $^{i-1}_{i}T$；
+  \item 连乘各变换矩阵，得到末端位姿 $^{0}_{n}T$；
+  \item 编写程序验证，并与实物示教结果对比。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=8mm and 15mm,
+    block/.style={rectangle, draw, fill=blue!5, text width=6cm, text centered, rounded corners, minimum height=8mm, font=\small},
+    cloud/.style={draw, ellipse, fill=red!5, text centered, minimum height=8mm, font=\small},
+    arrow/.style={thick, -{Stealth[scale=1.2]}}
+  ]
+    % 定义节点
+    \node [cloud] (init) {开始：确定机械臂结构};
+    \node [block, below=of init] (dh) {建立各连杆 D-H 坐标系\\确定 $a_i, \alpha_i, d_i, \theta_i$ 四参数};
+    \node [block, below=of dh] (matrix) {计算相邻连杆齐次变换矩阵 $^{i-1}_{i}T$};
+    \node [block, below=of matrix] (solve) {各矩阵依次相乘，求得末端位姿 $^{0}_{n}T$};
+    \node [cloud, below=of solve] (end) {输出：末端执行器位姿结果};
+    
+    % 绘制箭头
+    \draw [arrow] (init) -- (dh);
+    \draw [arrow] (dh) -- (matrix);
+    \draw [arrow] (matrix) -- (solve);
+    \draw [arrow] (solve) -- (end);
+  \end{tikzpicture}
+  \caption{机器人运动学求解流程图}
+  \label{fig:kinematics_flow}
+\end{figure}
+
+相邻连杆 $i-1$ 到 $i$ 的齐次变换矩阵为：
+\[
+  ^{i-1}_{i}T=
+  \begin{bmatrix}
+    \cos\theta_i & -\sin\theta_i\cos\alpha_i & \sin\theta_i\sin\alpha_i & a_i\cos\theta_i\\
+    \sin\theta_i & \cos\theta_i\cos\alpha_i & -\cos\theta_i\sin\alpha_i & a_i\sin\theta_i\\
+    0 & \sin\alpha_i & \cos\alpha_i & d_i\\
+    0 & 0 & 0 & 1
+  \end{bmatrix}
+\]

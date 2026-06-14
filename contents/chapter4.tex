@@ -1,0 +1,37 @@
+%==============================================================================
+%  第四部分：实验数据记录及数据处理
+%==============================================================================
+\labsection{四、实验数据记录及数据处理}
+
+各关节 D-H 参数如表~\ref{tab:dh}~所示。
+
+\begin{table}[htbp]
+  \caption{机械臂各关节 D-H 参数}
+  \label{tab:dh}
+  \centering\wuhao
+  \begin{tabular}{ccccc}
+    \toprule
+    关节 $i$ & $a_i$/mm & $\alpha_i$/$(^\circ)$ & $d_i$/mm & $\theta_i$/$(^\circ)$ \\
+    \midrule
+    1 & 0   & 90 & 145 & $\theta_1$ \\
+    2 & 120 & 0  & 0   & $\theta_2$ \\
+    3 & 100 & 0  & 0   & $\theta_3$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+将上表参数代入并取 $\theta_1=\theta_2=\theta_3=0$，可得末端位姿矩阵
+$^{0}_{3}T$，其位置分量为 $(220,\,0,\,145)^{\mathrm T}$ mm，与实测结果基本一致。
+
+以下是一个插入外部图片的示例（默认使用已有的 Logo 作为演示）：
+
+\begin{figure}[htbp]
+  \centering
+  % width=0.5\textwidth 控制图片缩放到版心宽度的 50%
+  % [figures/csu-logo.jpeg] 为图片的相对路径，建议所有的实验截图也放置在 figures/ 文件夹下
+  \includegraphics[width=0.5\textwidth]{figures/csu-logo.jpeg}
+  \caption{实验数据处理结果图（图片插入示例）}
+  \label{fig:data_result}
+\end{figure}
+
+通过 \verb|\ref{fig:data_result}| 命令可以轻松地在正文中引用图~\ref{fig:data_result}~。本模板的图表标题默认自动格式化为五号黑体居中，编号会按章节自动重置。
