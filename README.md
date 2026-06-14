@@ -2,7 +2,11 @@
 
 中南大学自动化学院本科生实验报告 LaTeX 模板，对《中南大学自动化学院实验报告参考格式 (A4)》规范进行复刻。
 
-*Designed with ❤️ by CSU Automation students.* 
+*Designed with ❤️ by CSU Automation students.*
+
+<p align="center">
+  <img src="previews/main.png" alt="报告样例预览（三页拼合）" width="960">
+</p>
 
 ## 特性
 
@@ -75,6 +79,7 @@ csu-auto-labreport-template/
 │   └── chapter1.tex ~ chapter5.tex   # 实验正文
 ├── fonts/                            # 随模板分发的中文字体（LFS）
 ├── figures/                          # 图片资源（如 csu-logo.jpeg）
+├── previews/                         # README 展示用的样例 PDF 渲染图
 └── README.md
 ```
 
