@@ -1,59 +1,37 @@
-# 中南大学自动化学院本科生实验报告 LaTeX 模板
+# CSU Automation Lab Report LaTeX Template
 
-本模板是针对《中南大学自动化学院实验报告参考格式 (A4)》规范，进行 1:1 精确复刻的高质量、可复用 LaTeX 模板。
+中南大学自动化学院本科生实验报告 LaTeX 模板，对《中南大学自动化学院实验报告参考格式 (A4)》规范进行复刻。
 
-通过解析 Word 导出的 PDF 文件物理坐标和底局参数，本模板对页边距、字号、行距、标题字距、横线长度、自适应信息填写表格以及正文外边框进行了绝对对齐。致力于为自动化学院的学子提供一个**免除排版烦恼、专注于实验内容本身**的专业排版工具。
+*Designed with ❤️ by CSU Automation students.* 
 
----
+## 特性
 
-## 🌟 模板亮点
+- 尽量对齐 Word 模板：页边距、字号、行距、表格宽度均按规范校准。
+- 正文外框跨页自动闭合：通过 `eso-pic` + `TikZ` 在背景层绘制，跨页自动断开与延续。
+- 图表编号按小节重置：`图 3-1` 样式，进入新的 `\labsection` 时自动归零。
+- 字体随模板分发：宋体、黑体、楷体、仿宋、华文楷体 置于 `fonts/`，通过 Git LFS 拉取，**无需向操作系统安装任何字体**。
+- 模块化目录结构：实验信息与章节内容分别放在 `contents/info.tex` 和 `contents/chapter*.tex`，撰写新报告时无需改动 `main.tex`。
 
-* **1:1 原版复刻对齐**：物理尺寸（如表格宽 170.73mm、横线定长 124mm 等）均严格按 Word 规范校准。
-* **信息填写自动居中**：表头中所有个人填写的文本均可在下划线上方**完美水平居中**，且不会随文字长度而发生位移或破坏下划线结构。
-* **信息表单列宽优化**：特别优化了信息填写的列宽分配（例如将相对较长的“地点”栏拉宽，将极短的“台号”栏缩窄），填表排版更加自适、美白。
-* **正文外框跨页自动闭合**：利用 `eso-pic` 和 `TikZ` 在背景图层绘制正文单线框，实现正文框跨页自动断开、自动闭合、自动在下一页延续的完整效果。
-* **优雅的图边距与图表编号**：在边框内，每页文字的上下左右均预留了约一整行的安全边距（`7mm` 以上），不贴近边框；图、表标题自动格式化为 `图 3-1` 的“小节-序号”样式，且每次进入新的 `\labsection` 时自动重置。
-* **预装免安装字体**：模板自带所有需要用到的中文字体文件（置于 `fonts/` 目录中），换设备编译均能实现一致的无损渲染结果，无需向操作系统安装任何字体。
-* **内置流程图与结构图绘制示例**：直接配置好 `TikZ` 环境和各种箭头及几何形状样式库，并在 `main.tex` 中提供了标准的模块流程图绘图示例。
+## 编译
 
----
-
-## 🛠️ 编译说明
-
-必须使用 **XeLaTeX** 编译器（以支持 CJK 字体和现代字体配置接口）：
+需要 **XeLaTeX**（用于 CJK 字体与 `fontspec`/`xeCJK`）。
 
 ```bash
-# 首次编译或修改交叉引用后
-xelatex main.tex
-
-# 第二遍编译以稳定页码和图表引用
-xelatex main.tex
+xelatex main.tex   # 首次编译
+xelatex main.tex   # 第二遍：稳定交叉引用与页码
 ```
 
----
+成功后生成 `main.pdf`。
 
-## 📂 项目结构
+> 字体文件通过 Git LFS 管理。首次克隆后请确认本机已 `git lfs install`，否则 `fonts/` 下的 `.ttf/.ttc` 会是 LFS 指针文件而非真实字体。
 
-| 文件/目录 | 说明 |
-| :--- | :--- |
-| `csu-auto-labreport-template.cls` | 核心文档类文件，包含全部的版式、几何布局与边框绘制逻辑 |
-| `main.tex` | 实验报告使用示例与说明（可直接改写为你的报告） |
-| `fonts/` | 预置字体目录（包含宋体、黑体、楷体、仿宋及华文楷体） |
-| `figures/` | 图片资源目录（包含中南大学红字题字 `csu-logo.jpeg`） |
+## 使用
 
----
+### 1. 填写信息
 
-## 💻 快速上手示例
-
-下面是本模板最精简的用法框架：
+编辑 `contents/info.tex`：
 
 ```latex
-\documentclass{csu-auto-labreport-template}
-
-% 引入常用的 TikZ 图库 (模板已默认加载 TikZ 宏包)
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
-
-% ---- 表头信息填写 (若留空则自动显示为下划线，可打印后手写) ----
 \course{机器人学}
 \major{自动化}        \classno{自动化2101}
 \stuname{张三}        \stuid{8210210101}
@@ -62,45 +40,62 @@ xelatex main.tex
 \place{机器人实验室}   \benchno{05}
 \teacher{李四}        \advisor{王五}
 
-\begin{document}
-
-% 1. 自动生成表头（包括成绩框、学校 logo、标题和填写信息）
-\makehead                       
-
-% 2. 进入实验报告正文环境（此环境内的所有内容都会被外边框封闭，且支持跨页闭合）
-\begin{labbody}                 
-  
-  \expname{实验名称}             % 实验名称 (带 124mm 标准下划线)
-
-  \labsection{一、实验原理、目的与要求}
-  这里是你的实验正文内容。默认使用宋体小四号字，20pt 固定行间距，段落首行自动缩进 2 字符。
-
-  \labsection{二、实验仪器设备及环境}
-  % 紧凑版列表示例
-  \begin{itemize}
-    \item 计算机一台 (Ubuntu 16.04)；
-    \item MATLAB R2020a；
-  \end{itemize}
-
-\end{labbody}
-\end{document}
+\expname{机器人正运动学与 D-H 参数建模}
 ```
 
----
+留空的字段会仅渲染为下划线。
 
-## 🎨 正文排版规范
+### 2. 撰写正文
 
-本模板内部排版风格参考了优秀的博士学位论文排版设计：
-* **正文字体**：中文为宋体小四号字（12pt），英文/数字使用 Times 兼容字体，固定行距 20pt。
-* **标题样式**：一级节标题用 `\labsection`（三号加粗黑体，段前段后有适当弹性间距）；二级标题用 `\labsubsection`（小四加粗黑体）。
-* **紧凑列表**：默认压缩了 `itemize` 和 `enumerate` 列表的垂直间距（由 `enumitem` 宏包控制），且列表的序号左侧与正常段落左边界完美对齐。
-* **三线学术表**：引入了 `booktabs` 宏包，提供 `\toprule`, `\midrule`, `\bottomrule`，并设定表格内部行间距为标准的 `1.38` 倍。
+在 `contents/chapter1.tex` ~ `chapter5.tex` 中书写实验内容。`main.tex` 已经把这五个文件依次 `\input` 进 `labbody` 环境，普通 LaTeX 语法即可：
 
----
+```latex
+% contents/chapter1.tex
+\labsection{一、实验原理、目的与要求}
+\labsubsection{1.1 实验原理}
+这里是正文。默认宋体小四号字，固定行距 20pt，首行缩进 2 字符。
 
-## 📝 贡献与开源
+\labsection{二、实验仪器设备及环境}
+\begin{itemize}
+  \item 计算机一台 (Ubuntu 16.04)；
+  \item MATLAB R2020a；
+\end{itemize}
+```
 
-欢迎大家共同维护与改进本模板！
-如果你在使用过程中发现了任何版式对齐、系统兼容性或者字体加载问题，请提交 Issue 或者是 Pull Request。
+新增章节：在 `contents/` 下新建 `chapter6.tex`，在 `main.tex` 中添加一行 `\input{contents/chapter6.tex}` 即可。
 
-*Designed with ❤️ by CSU Automation students.*
+## 项目结构
+
+```
+csu-auto-labreport-template/
+├── csu-auto-labreport-template.cls   # 文档类（版式、几何、边框）
+├── main.tex                          # 主编译入口
+├── contents/
+│   ├── info.tex                      # 个人/课程信息（每次报告都要改）
+│   └── chapter1.tex ~ chapter5.tex   # 实验正文
+├── fonts/                            # 随模板分发的中文字体（LFS）
+├── figures/                          # 图片资源（如 csu-logo.jpeg）
+└── README.md
+```
+
+## 排版规范速查
+
+- **正文字体**：中文宋体小四号（12pt），西文 Times 系，固定行距 20pt。
+- **一级节标题**：`\labsection{...}`，黑体三号，段前段后弹性间距。
+- **二级节标题**：`\labsubsection{...}`，黑体小四号。
+- **列表**：默认紧凑对齐，左边界与正文一致（由 `enumitem` 控制）。
+- **表格**：已加载 `booktabs`（`\toprule`/`\midrule`/`\bottomrule`），行间距 1.38 倍。
+
+## 贡献
+
+这个模板是一个正在赶实验报告的大三老登不满于 Word 的抽象体验而随手使用 Agent 工具复刻并且微调的。
+
+如有使用问题，欢迎提 Issue 或 Pull Request。
+
+# License
+
+MIT
+
+# 致谢
+
+灵感来源于 中南大学学术论文 LaTeX 模板 [csuthesis](https://github.com/disc0ver-csu/csu-thesis) 项目。
